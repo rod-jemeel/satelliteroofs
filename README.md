@@ -10,7 +10,13 @@ SatelliteRoofs is a local-first roofing measurement review and estimating protot
 
 **Status:** working prototype, not a production quoting service. The screenshots and recorded PDF walkthrough use synthetic report data and demonstration prices. Real measurement-provider reports have not yet been validated.
 
-[Watch the recorded walkthrough](https://raw.githubusercontent.com/rod-jemeel/satelliteroofs/main/docs/media/walkthrough.mp4) · [Sample PDF](fixtures/demo-roof-report.pdf) · [Architecture](docs/architecture.md) · [Known limits](docs/limitations.md)
+[Watch the demo](#demo) · [Sample PDF](fixtures/demo-roof-report.pdf) · [Architecture](docs/architecture.md) · [Known limits](docs/limitations.md)
+
+## Demo
+
+Preview a roof budget from satellite imagery, then review a synthetic measurement PDF, verify the estimate calculations, and export a customer proposal.
+
+[Download the walkthrough MP4](docs/media/walkthrough.mp4?raw=true)
 
 ![SatelliteRoofs map workspace](docs/media/map-workspace.png)
 
@@ -73,7 +79,7 @@ The web app, private API and database listen on loopback ports **3210**, **8137*
 - **AI:** connect your own eligible account and test your selected model. AI extraction and price research are explicit actions and may consume provider usage. Supplier results require source review before applying.
 - **Parcel data:** the current public data adapter covers New Jersey. It is not nationwide parcel coverage and its boundaries are reference geometry, not survey measurements.
 
-No credentials, account sessions, uploaded user reports or local databases are included in this repository. The demo video blocks external requests and does not run AI or supplier searches.
+No credentials, account sessions, uploaded user reports or local databases are included in this repository. The local demo recorder blocks external requests and does not run AI or supplier searches.
 
 ## Development and verification
 
