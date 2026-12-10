@@ -16,6 +16,8 @@ SatelliteRoofs is a local-first roofing measurement review and estimating protot
 
 Preview a roof budget from satellite imagery, then review a synthetic measurement PDF, verify the estimate calculations, and export a customer proposal.
 
+https://github.com/user-attachments/assets/23936df5-7b65-46de-a87d-9a21e3ff8098
+
 [Download the walkthrough MP4](docs/media/walkthrough.mp4?raw=true)
 
 ![SatelliteRoofs map workspace](docs/media/map-workspace.png)
