@@ -6,7 +6,7 @@ PDF upload; native-text measurement candidates with source evidence; human corre
 
 ## Not production-complete
 
-- Only synthetic report fixtures have a reviewed extraction baseline. Generic PDFs use label-based extraction; no accuracy percentage or multi-provider reliability claim is justified.
+- The extraction baseline covers synthetic fixtures and [three EagleView Premium samples](eagleview.md). Other EagleView layouts require separate checks. Generic PDFs use label-based extraction; no accuracy percentage or multi-provider reliability claim is justified.
 - Scanned/image-only PDFs do not have validated OCR or vision extraction. Manual entry remains available.
 - Roof pitch is not measured from satellite imagery. Map-based budgets depend on manually reviewed assumptions and imagery alignment.
 - Demo assemblies, coverage and prices are not manufacturer-certified specifications or contractor rates. They require business configuration.
