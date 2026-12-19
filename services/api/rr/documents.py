@@ -5,6 +5,7 @@ from collections import defaultdict
 import pdfplumber
 import pypdfium2 as pdfium
 from .measurements import normalize
+from .eagleview import premium
 
 PATTERNS = [
  ('roof_area', r'(?:total\s+roof\s+area|roof\s+surface\s+area|total\s+area)'),
@@ -70,10 +71,13 @@ def inspect_pdf(path: Path, output_dir: Path|None=None) -> dict:
             known_fixture=Path(__file__).resolve().parents[3]/'fixtures/demo-roof-report.pdf'
             synthetic='RoofReady Synthetic Layout v1' in fulltext and known_fixture.exists() and hashlib.sha256(path.read_bytes()).digest()==hashlib.sha256(known_fixture.read_bytes()).digest()
             if synthetic: result.update(support='tested_synthetic_v1',provider='RoofReady synthetic layout v1')
+            provider_candidates = None if synthetic else premium(result, fulltext)
+            if provider_candidates is not None:
+                candidates = provider_candidates
             multiple=bool(re.search(r'detached\s+garage',fulltext,re.I)) and not bool(re.search(r'no\s+detached\s+garage',fulltext,re.I))
             if multiple:result['issues'].append({'code':'multiple_structures','message':'Multiple structures detected. Assign and explicitly select scope; aggregate totals are not automatically accepted.','severity':'required'})
             for c in candidates:
-                if c['field']=='roof_area':
+                if c['field']=='roof_area' and provider_candidates is None:
                     c['area_basis']='sloped_surface' if re.search(r'sloped\s+surface|roof\s+surface',fulltext,re.I) or synthetic else 'unknown'
                     c['waste_included']=bool(re.search(r'(?:area\s+includes\s+waste|waste.adjusted\s+area)',c['raw_text'],re.I))
                 matches=[x for x in result['observations'] if x['field']==c['field'] and x['value']==c['value']]
@@ -84,7 +88,7 @@ def inspect_pdf(path: Path, output_dir: Path|None=None) -> dict:
                 if len({x['value'] for x in peers})>1 or (multiple and c['field']=='roof_area'):
                     c['quality']='conflicting'
                     if not any(x['code']=='conflicting_'+c['field'] for x in result['issues']):result['issues'].append({'code':'conflicting_'+c['field'],'message':f'Conflicting {c["field"].replace("_"," ")} candidates require review.','severity':'required'})
-            if not synthetic: result['issues'].append({'code':'unknown_layout','message':'Generic extraction only. This layout has no reviewed provider adapter. Confirm units, area basis and structure scope manually.','severity':'review'})
+            if not synthetic and provider_candidates is None: result['issues'].append({'code':'unknown_layout','message':'Generic extraction only. This layout has no reviewed provider adapter. Confirm units, area basis and structure scope manually.','severity':'review'})
             if synthetic and not result['issues']:result['quality']='source_supported'
             return result
     except ValueError:raise

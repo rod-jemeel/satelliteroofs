@@ -8,7 +8,7 @@
 
 SatelliteRoofs is a local-first roofing measurement review and estimating prototype. It brings the original PDF, extracted measurements, human corrections, material calculations and estimate revisions into one workspace. An optional satellite map supports preliminary roof sketches and layered budgets.
 
-**Status:** working prototype, not a production quoting service. The screenshots and recorded PDF walkthrough use synthetic report data and demonstration prices. Real measurement-provider reports have not yet been validated.
+**Status:** working prototype, not a production quoting service. The screenshots and recorded PDF walkthrough use synthetic report data and demonstration prices. Native extraction has been tested on [three EagleView Premium sample PDFs](docs/eagleview.md). Verify measurements and scope before estimating.
 
 [Watch the demo](#demo) · [Sample PDF](fixtures/demo-roof-report.pdf) · [Architecture](docs/architecture.md) · [Known limits](docs/limitations.md)
 
